@@ -1,41 +1,43 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: ["selector", '[data-theme="dark"]'],
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        syne: ["Syne", "sans-serif"],
-        mono: ["DM Mono", "monospace"],
-        sans: ["DM Sans", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
-        bg: "#050508",
-        surface: "#0d0d14",
-        surface2: "#13131e",
-        border: "#1e1e2e",
-        accent: "#6c63ff",
-        accent2: "#ff6584",
-        accent3: "#43e97b",
-        text: "#e8e8f0",
-        muted: "#6b6b88",
+        bg: "var(--bg)",
+        surface: "var(--surface)",
+        "surface-2": "var(--surface-2)",
+        ink: "var(--ink)",
+        "ink-muted": "var(--ink-muted)",
+        border: "var(--border)",
+        "border-strong": "var(--border-strong)",
+        accent: "var(--accent)",
+        "accent-ink": "var(--accent-ink)",
+        "accent-soft": "var(--accent-soft)",
+        success: "var(--success)",
+        error: "var(--error)",
       },
-      animation: {
-        "spin-slow": "spin 8s linear infinite",
-        "float": "float 6s ease-in-out infinite",
+      transitionTimingFunction: {
+        out: "var(--ease-out)",
+        state: "var(--ease-state)",
       },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
+      transitionDuration: {
+        fast: "var(--dur-fast)",
+        med: "var(--dur-med)",
+        view: "var(--dur-view)",
       },
     },
   },
   plugins: [],
 };
+
 export default config;
