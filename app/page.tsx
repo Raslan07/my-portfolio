@@ -1,6 +1,4 @@
 import { Navbar } from "@/components/layout/Navbar";
-import { CustomCursor } from "@/components/ui/CustomCursor";
-import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
@@ -11,10 +9,9 @@ import { Footer } from "@/components/layout/Footer";
 
 export default function Home() {
   return (
-    <SmoothScrollProvider>
-      <CustomCursor />
+    <>
       <Navbar />
-      <main>
+      <main id="main">
         <HeroSection />
         <AboutSection />
         <SkillsSection />
@@ -23,6 +20,6 @@ export default function Home() {
         <ContactSection />
       </main>
       <Footer />
-    </SmoothScrollProvider>
+    </>
   );
 }
