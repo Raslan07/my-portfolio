@@ -39,20 +39,20 @@ export function ProjectsSection() {
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Open ${project.name} live site`}
                       className="inline-flex min-h-[36px] items-center rounded-md border border-border px-3 py-1.5 font-mono text-xs font-medium text-ink transition-colors duration-fast hover:border-border-strong hover:bg-surface-2"
                     >
                       Live site
+                      <span className="sr-only"> for {project.name}</span>
                     </a>
                   ) : null}
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`View ${project.name} source on GitHub`}
                     className="inline-flex min-h-[36px] items-center rounded-md border border-border bg-surface-2 px-3 py-1.5 font-mono text-xs font-medium text-accent transition-colors duration-fast hover:border-accent"
                   >
                     GitHub source
+                    <span className="sr-only"> for {project.name}</span>
                   </a>
                 </div>
               </div>

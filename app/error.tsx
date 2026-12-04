@@ -11,13 +11,14 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   return (
     <main
       id="main"
+      tabIndex={-1}
       className="mx-auto flex min-h-screen max-w-3xl items-center px-4 py-16 sm:px-6"
     >
       <section
         aria-labelledby="error-heading"
         className="w-full rounded-lg border border-border bg-surface p-8 sm:p-10"
       >
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-error">
+        <p className="font-mono text-xs font-semibold text-error">
           Runtime error
         </p>
         <h1

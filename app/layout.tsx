@@ -17,7 +17,9 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mostafaraslan.dev";
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://raslan07.vercel.app"
+).replace(/\/$/, "");
 
 export const viewport: Viewport = {
   themeColor: [
@@ -31,7 +33,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Mostafa Raslan - Computer Science Student & Frontend Engineer",
+    default: "Mostafa Raslan, Computer Science Student & Frontend Engineer",
     template: "%s | Mostafa Raslan",
   },
   description:
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Mostafa Raslan - Computer Science Student & Frontend Engineer",
+    title: "Mostafa Raslan, Computer Science Student & Frontend Engineer",
     description:
       "Frontend engineering, React and Next.js interfaces, and systems foundations in C++.",
     type: "website",
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Mostafa Raslan - Computer Science Student & Frontend Engineer",
+    title: "Mostafa Raslan, Computer Science Student & Frontend Engineer",
     description:
       "Frontend engineering, React and Next.js interfaces, and systems foundations in C++.",
   },

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Mostafa Raslan - Computer Science Student & Frontend Engineer";
+  "Mostafa Raslan, Computer Science Student & Frontend Engineer";
 export const size = {
   width: 1200,
   height: 630,

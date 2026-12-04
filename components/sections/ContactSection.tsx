@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { personalInfo } from "@/data/portfolio";
 
@@ -17,6 +17,8 @@ interface FormErrors {
   message?: string;
 }
 
+type CopyStatus = "idle" | "copied" | "failed";
+
 export function ContactSection() {
   const uid = useId();
   const nameId = `${uid}-name`;
@@ -27,21 +29,47 @@ export function ContactSection() {
   const emailErrorId = `${uid}-email-error`;
   const messageErrorId = `${uid}-message-error`;
 
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState<string>(TOPICS[0]);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
   const [mailtoDraftUrl, setMailtoDraftUrl] = useState<string | null>(null);
 
   const handleCopyEmail = async () => {
+    let didCopy = false;
+
     try {
-      await navigator.clipboard.writeText(personalInfo.email);
-      setCopied(true);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(personalInfo.email);
+        didCopy = true;
+      }
     } catch {
-      setCopied(false);
+      didCopy = false;
     }
+
+    if (!didCopy) {
+      try {
+        const helper = document.createElement("textarea");
+        helper.value = personalInfo.email;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.left = "-9999px";
+        document.body.appendChild(helper);
+        helper.select();
+        didCopy = document.execCommand("copy");
+        document.body.removeChild(helper);
+      } catch {
+        didCopy = false;
+      }
+    }
+
+    setCopyStatus(didCopy ? "copied" : "failed");
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -65,6 +93,13 @@ export function ContactSection() {
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setMailtoDraftUrl(null);
+      if (nextErrors.name) {
+        nameRef.current?.focus();
+      } else if (nextErrors.email) {
+        emailRef.current?.focus();
+      } else if (nextErrors.message) {
+        messageRef.current?.focus();
+      }
       return;
     }
 
@@ -101,7 +136,7 @@ export function ContactSection() {
                 onClick={handleCopyEmail}
                 className="inline-flex min-h-[40px] items-center rounded-md border border-border-strong bg-surface-2 px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors duration-fast hover:border-accent"
               >
-                {copied ? "Copied email" : "Copy email"}
+                {copyStatus === "copied" ? "Copied email" : "Copy email"}
               </button>
               <a
                 href={`mailto:${personalInfo.email}`}
@@ -112,9 +147,15 @@ export function ContactSection() {
             </div>
             <p
               aria-live="polite"
-              className="mt-2 min-h-[1.25rem] font-mono text-xs text-success"
+              className={`mt-2 min-h-[1.25rem] font-mono text-xs ${
+                copyStatus === "failed" ? "text-error" : "text-success"
+              }`}
             >
-              {copied ? "Copied email address to clipboard." : ""}
+              {copyStatus === "copied"
+                ? "Copied email address to clipboard."
+                : copyStatus === "failed"
+                  ? `Clipboard unavailable; email is ${personalInfo.email}.`
+                  : ""}
             </p>
           </div>
 
@@ -182,6 +223,7 @@ export function ContactSection() {
                   Name
                 </label>
                 <input
+                  ref={nameRef}
                   id={nameId}
                   name="name"
                   type="text"
@@ -211,6 +253,7 @@ export function ContactSection() {
                   Email
                 </label>
                 <input
+                  ref={emailRef}
                   id={emailId}
                   name="email"
                   type="email"
@@ -284,6 +327,7 @@ export function ContactSection() {
                 Message
               </label>
               <textarea
+                ref={messageRef}
                 id={messageId}
                 name="message"
                 rows={4}

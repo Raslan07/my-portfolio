@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main id="main" className="min-h-screen">
+      <main id="main" tabIndex={-1} className="min-h-screen">
         <HeroSection />
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">

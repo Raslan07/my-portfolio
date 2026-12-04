@@ -8,13 +8,14 @@ export default function NotFound() {
       <Navbar />
       <main
         id="main"
+        tabIndex={-1}
         className="mx-auto flex min-h-[calc(100vh-12rem)] max-w-3xl items-center px-4 py-16 sm:px-6"
       >
         <section
           aria-labelledby="not-found-heading"
           className="w-full rounded-lg border border-border bg-surface p-8 sm:p-10"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+          <p className="font-mono text-xs font-semibold text-accent">
             404
           </p>
           <h1

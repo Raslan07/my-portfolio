@@ -116,9 +116,9 @@
     font-size: 11pt;
   }
 
-  header,
-  nav,
-  footer,
+  .site-header,
+  .site-footer,
+  nav.no-print,
   .no-print {
     display: none !important;
   }
@@ -127,8 +127,8 @@
     padding-top: 0 !important;
   }
 
-  section,
-  article {
+  li,
+  .print-avoid-break {
     break-inside: avoid;
   }
 

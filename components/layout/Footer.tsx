@@ -13,7 +13,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-bg">
+    <footer className="site-footer border-t border-border bg-bg print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:px-6">
         <p className="font-mono text-xs text-ink-muted">
           Mostafa Raslan, Computer Science Student &amp; Frontend Engineer, Egypt.

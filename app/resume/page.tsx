@@ -21,6 +21,7 @@ export default function ResumePage() {
       <Navbar />
       <main
         id="main"
+        tabIndex={-1}
         className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 print:max-w-none print:px-0 print:py-0"
       >
         <article className="rounded-lg border border-border bg-surface p-6 sm:p-10 print:rounded-none print:border-0 print:bg-transparent print:p-0">
@@ -40,13 +41,13 @@ export default function ResumePage() {
 
               <dl className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-ink-muted">
                 <div className="flex items-baseline gap-1.5">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                  <dt className="font-mono text-xs text-ink-muted">
                     Location:
                   </dt>
                   <dd className="text-ink">{personalInfo.location}</dd>
                 </div>
                 <div className="flex items-baseline gap-1.5">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                  <dt className="font-mono text-xs text-ink-muted">
                     Email:
                   </dt>
                   <dd>
@@ -59,7 +60,7 @@ export default function ResumePage() {
                   </dd>
                 </div>
                 <div className="flex items-baseline gap-1.5">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                  <dt className="font-mono text-xs text-ink-muted">
                     GitHub:
                   </dt>
                   <dd>
@@ -67,7 +68,6 @@ export default function ResumePage() {
                       href={personalInfo.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Visit ${personalInfo.name} on GitHub`}
                       className="text-ink underline decoration-border-strong underline-offset-4 transition-colors duration-fast hover:text-accent hover:decoration-accent"
                     >
                       github.com/Raslan07
@@ -75,7 +75,7 @@ export default function ResumePage() {
                   </dd>
                 </div>
                 <div className="flex items-baseline gap-1.5">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                  <dt className="font-mono text-xs text-ink-muted">
                     LinkedIn:
                   </dt>
                   <dd>
@@ -83,7 +83,6 @@ export default function ResumePage() {
                       href={personalInfo.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Visit ${personalInfo.name} on LinkedIn`}
                       className="text-ink underline decoration-border-strong underline-offset-4 transition-colors duration-fast hover:text-accent hover:decoration-accent"
                     >
                       linkedin.com/in/mostafa-hussin-145414347
@@ -102,7 +101,7 @@ export default function ResumePage() {
             <section aria-labelledby="resume-summary">
               <h2
                 id="resume-summary"
-                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold text-ink-muted"
               >
                 Summary
               </h2>
@@ -114,7 +113,7 @@ export default function ResumePage() {
             <section aria-labelledby="resume-education">
               <h2
                 id="resume-education"
-                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold text-ink-muted"
               >
                 Education
               </h2>
@@ -148,9 +147,9 @@ export default function ResumePage() {
             <section aria-labelledby="resume-experience">
               <h2
                 id="resume-experience"
-                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold text-ink-muted"
               >
-                Experience &amp; Learning
+                Experience &amp; learning
               </h2>
               <ul className="mt-4 space-y-4 print:mt-3 print:space-y-3">
                 {resume.experience.map((item) => (
@@ -182,9 +181,9 @@ export default function ResumePage() {
             <section aria-labelledby="resume-competencies">
               <h2
                 id="resume-competencies"
-                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold text-ink-muted"
               >
-                Technical Competencies
+                Technical competencies
               </h2>
               <dl className="mt-4 divide-y divide-border rounded-md border border-border bg-surface-2/40 print:mt-3 print:bg-transparent">
                 {skills.map((group) => (
@@ -209,9 +208,9 @@ export default function ResumePage() {
             <section aria-labelledby="resume-projects">
               <h2
                 id="resume-projects"
-                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold text-ink-muted"
               >
-                Featured Projects
+                Featured projects
               </h2>
               <ul className="mt-4 divide-y divide-border print:mt-3">
                 {featuredProjects.map((project) => (
@@ -232,10 +231,10 @@ export default function ResumePage() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`View ${project.name} repository on GitHub`}
                         className="font-mono text-xs text-accent underline-offset-4 hover:underline"
                       >
                         GitHub repository
+                        <span className="sr-only"> for {project.name}</span>
                       </a>
                     </div>
                     <p className="mt-1.5 text-sm leading-relaxed text-ink">
@@ -252,7 +251,7 @@ export default function ResumePage() {
             <section aria-labelledby="resume-languages">
               <h2
                 id="resume-languages"
-                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                className="text-balance border-b border-border pb-2 font-mono text-xs font-semibold text-ink-muted"
               >
                 Languages
               </h2>
