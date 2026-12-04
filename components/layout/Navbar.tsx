@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -37,12 +38,20 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex min-h-[40px] items-baseline gap-2 rounded-sm font-sans text-sm font-semibold tracking-tight text-ink transition-colors duration-fast hover:text-accent"
+          className="inline-flex min-h-[40px] items-center gap-2.5 rounded-sm font-sans text-sm font-semibold tracking-tight text-ink transition-colors duration-fast hover:text-accent"
         >
-          <span>Mostafa Raslan</span>
+          <Image
+            src="/signature.png"
+            alt="Mostafa Raslan"
+            width={819}
+            height={296}
+            priority
+            sizes="96px"
+            className="h-7 w-auto object-contain invert dark:invert-0"
+          />
           <span className="hidden font-mono text-xs font-normal text-ink-muted sm:inline">
             @Raslan07
           </span>
