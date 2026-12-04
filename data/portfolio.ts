@@ -1,8 +1,17 @@
-export const personalInfo = {
+import type {
+  CompetencyGroup,
+  NavLink,
+  PersonalInfo,
+  Project,
+  ResumeData,
+  TimelineItem,
+} from "@/types";
+
+export const personalInfo: PersonalInfo = {
   name: "Mostafa Raslan",
   handle: "@Raslan07",
-  title: "Full-Stack Developer",
-  location: "Egypt 🇪🇬",
+  title: "Computer Science Student & Frontend Engineer",
+  location: "Egypt",
   email: "raslanspeed007@gmail.com",
   github: "https://github.com/Raslan07",
   linkedin: "https://linkedin.com/in/mostafa-hussin-145414347",
@@ -10,168 +19,236 @@ export const personalInfo = {
   age: 21,
   education: "Faculty of Science, CS Dept.",
   bio: [
-    "I'm a Computer Science student with a deep passion for front-end engineering and algorithms. I enjoy turning complex problems into clean, elegant interfaces — and I believe great software is both functionally solid and visually refined.",
-    "My journey started with HTML & CSS, evolved through JavaScript and TypeScript, and now I'm building full React & Next.js applications following SOLID principles and Clean Architecture. I'm currently exploring the backend world with Node.js.",
-    "Outside of code, I'm passionate about Prompt Engineering and love exploring how AI tools can accelerate development workflows.",
+    "I am a 21-year-old Computer Science student in Egypt at the Faculty of Science, Computer Science Department. I build web interfaces with React, Next.js, and TypeScript, and I implement algorithms in C++ and Python.",
+    "My frontend work uses semantic HTML and CSS as a base for JavaScript, TypeScript, and React components structured with SOLID principles and Clean Architecture. My GitHub profile @Raslan07 holds 26+ repositories.",
+    "I am currently learning Node.js and Express to build REST APIs alongside my frontend work. I also write structured prompts to assist debugging and code review.",
   ],
   languages: [
-    { name: "Arabic", level: "Fluent", type: "primary" as const },
-    { name: "English", level: "B1 Intermediate", type: "secondary" as const },
+    { name: "Arabic", level: "Fluent", type: "primary" },
+    { name: "English", level: "B1 Intermediate", type: "secondary" },
   ],
-  stats: [
-    { value: "26+", label: "GitHub Repositories", color: "accent" as const },
-    { value: "10+", label: "Technologies", color: "accent2" as const },
-    { value: "∞", label: "Curiosity", color: "accent3" as const },
+  facts: [
+    { value: "26+", label: "Public GitHub repositories" },
+    { value: "2022 to present", label: "B.Sc. Computer Science" },
   ],
 };
 
-export const skills = [
+export const skills: CompetencyGroup[] = [
   {
-    icon: "🎨",
-    category: "Frontend Core",
-    name: "HTML · CSS · Tailwind",
-    tags: ["Semantic HTML5", "CSS Grid/Flexbox", "Tailwind CSS", "Responsive Design"],
-    level: 90,
+    area: "Frontend markup and styling",
+    items: [
+      "Semantic HTML5",
+      "CSS Grid",
+      "Flexbox",
+      "Tailwind CSS",
+      "Responsive layouts",
+    ],
+    context:
+      "I used these across 10+ Frontend Mentor layout challenges and this portfolio.",
   },
   {
-    icon: "⚡",
-    category: "Language",
-    name: "JavaScript · TypeScript",
-    tags: ["ES2024+", "Async/Await", "TypeScript", "DOM APIs"],
-    level: 85,
+    area: "Client languages",
+    items: [
+      "JavaScript",
+      "TypeScript",
+      "DOM APIs",
+      "Asynchronous fetch flows",
+    ],
+    context:
+      "I use JavaScript and TypeScript for DOM updates, async API requests in Github-Finder, and typed React components.",
   },
   {
-    icon: "⚛️",
-    category: "Framework",
-    name: "React · Next.js",
-    tags: ["React Hooks", "Next.js App Router", "Vite", "SSR/SSG"],
-    level: 80,
+    area: "UI frameworks",
+    items: [
+      "React",
+      "React Hooks",
+      "Next.js App Router",
+      "Vite",
+      "Static and server rendering",
+    ],
+    context:
+      "I built React exercises in Ultimate React Course and this portfolio with the Next.js App Router.",
   },
   {
-    icon: "🏗️",
-    category: "Architecture",
-    name: "SOLID · Clean Arch · Patterns",
-    tags: ["SOLID Principles", "Clean Architecture", "Design Patterns", "React Patterns"],
-    level: 75,
+    area: "Software architecture",
+    items: [
+      "SOLID principles",
+      "Clean Architecture",
+      "Design patterns",
+      "Component composition",
+    ],
+    context:
+      "I apply these principles to separate data models, state transitions, and UI rendering in React applications.",
   },
   {
-    icon: "🔢",
-    category: "CS Fundamentals",
-    name: "C++ · DSA",
-    tags: ["Data Structures", "Algorithms", "OOP", "Problem Solving"],
-    level: 78,
+    area: "Computer science fundamentals",
+    items: [
+      "C++",
+      "Finite automata",
+      "Data structures",
+      "Algorithms",
+      "Object-oriented programming",
+    ],
+    context:
+      "I built Regex-Engine in C++ with finite automata and studied data structures and algorithms in university coursework.",
   },
   {
-    icon: "🐍",
-    category: "Other",
-    name: "Python · SQL · Prompt Eng.",
-    tags: ["Python Basics", "SQL Queries", "Prompt Engineering", "Node.js (Learning)"],
-    level: 60,
+    area: "Python, SQL, and backend learning",
+    items: [
+      "Python",
+      "NumPy",
+      "Matplotlib",
+      "SQL",
+      "Node.js",
+      "Prompt engineering",
+    ],
+    context:
+      "I built Algorithms-Visualizer with Python, NumPy, and Matplotlib, write SQL for coursework, and am learning Node.js for backend APIs.",
   },
 ];
 
-export const projects = [
+export const projects: Project[] = [
   {
-    icon: "🎯",
+    slug: "regex-engine",
     name: "Regex-Engine",
-    description:
-      "Regex Engine is a low-level implementation of a regular expression processing engine written in C++, designed to demonstrate how regex pattern matching works internally. Instead of relying on built-in regex libraries, this project builds the matching system from scratch using finite automata concepts.",
-    stack: ["HTML", "CSS", "JavaScript"],
+    status: "Public repository",
+    summary:
+      "A regular expression engine implemented in C++ without standard regex libraries.",
+    mechanism:
+      "Compiles pattern strings into finite automata to evaluate character matching directly.",
+    // TODO: confirm C++ standard and benchmark metrics
+    outcome:
+      "Replaces standard library regex calls with an explicit finite-automaton matcher in C++.",
+    stack: ["C++", "Finite Automata"],
     github: "https://github.com/Raslan07/Regex-Engine",
     live: null,
+    featured: true,
   },
   {
-    icon: "📝",
+    slug: "algorithms-visualizer",
     name: "Algorithms-Visualizer",
-    description:
-      "Comprehensive Python Project for visualizer",
-    stack: ["Python","NumPY" , "Matplotlib"],
+    status: "Public repository",
+    summary:
+      "A Python visualization tool that plots step-by-step algorithm execution.",
+    mechanism:
+      "Uses NumPy arrays to track intermediate states and Matplotlib to render each step visually.",
+    // TODO: add specific algorithms covered & runtime/benchmark note if desired
+    outcome:
+      "Makes algorithm state changes observable across execution frames.",
+    stack: ["Python", "NumPy", "Matplotlib"],
     github: "https://github.com/Raslan07/Algorithms-Visualizer",
     live: null,
+    featured: true,
   },
   {
-    icon: "🎨",
+    slug: "frontend-mentor-designs",
     name: "Frontend Mentor Designs",
-    description:
-      "Pixel-perfect implementations of Frontend Mentor challenges — responsive UI templates with attention to detail, accessibility, and modern CSS techniques.",
+    status: "Public repository",
+    summary:
+      "Responsive web layout implementations built from Frontend Mentor design specifications.",
+    mechanism:
+      "Builds multi-breakpoint layouts with semantic HTML5, CSS Grid, and Flexbox.",
+    outcome:
+      "Collects 10+ completed responsive UI challenge layouts in one repository.",
     stack: ["HTML", "CSS", "Responsive"],
     github: "https://github.com/Raslan07/Front-end-Mentor-Designs",
     live: null,
+    featured: true,
   },
   {
-    icon: "⚔️",
+    slug: "github-finder",
     name: "Github-Finder",
-    description:
-      "GitHub Finder is a web application that allows users to search for GitHub profiles and explore developer information using the GitHub API. By simply entering a GitHub username, the application fetches and displays key details about the user, including their profile information and repositories.",
-    stack: ["CSS", "HTML", "Javascript"],
+    status: "Public repository",
+    summary:
+      "A web application that looks up GitHub developer profiles by username.",
+    mechanism:
+      "Queries the GitHub REST API from JavaScript and renders profile details and public repositories.",
+    outcome:
+      "Displays user metadata and repository lists on demand without a page reload.",
+    stack: ["HTML", "CSS", "JavaScript"],
     github: "https://github.com/Raslan07/Github-Finder",
     live: null,
+    featured: true,
   },
   {
-    icon: "⚛️",
+    slug: "ultimate-react-course",
     name: "Ultimate React Course",
-    description:
-      "Projects and exercises from the Ultimate React course — from hooks and context to advanced patterns, state management, and real-world application architecture.",
+    status: "Public repository",
+    summary:
+      "A collection of React exercises and practice applications from the Ultimate React course.",
+    mechanism:
+      "Implements component state with React hooks, Context API, and modular Vite builds.",
+    outcome:
+      "Documents React state and component patterns across multiple standalone exercise projects.",
     stack: ["React", "JavaScript", "Vite"],
     github: "https://github.com/Raslan07/ultimate-react-course",
     live: null,
-  },
-  {
-    icon: "🚀",
-    name: "Coming Soon — Node.js",
-    description:
-      "Currently building backend projects with Node.js, Express, and REST APIs. Watch this space for upcoming full-stack applications with React frontends.",
-    stack: ["Node.js", "Express", "In Progress"],
-    github: "https://github.com/Raslan07",
-    live: null,
+    featured: false,
   },
 ];
 
-export const education = [
+export const education: TimelineItem[] = [
   {
-    date: "2022 — PRESENT",
+    date: "2022 to present",
     title: "B.Sc. Computer Science",
-    subtitle: "Faculty of Science · Computer Science Dept.",
+    institution: "Faculty of Science, CS Dept.",
+    detail:
+      "Undergraduate coursework in algorithms, data structures, object-oriented programming, and SQL.",
   },
   {
     date: "2022",
     title: "High School Diploma",
-    subtitle: "Egypt · Science Track",
+    institution: "Egypt",
+    detail: "Science Track.",
   },
 ];
 
-export const experience = [
+export const experience: TimelineItem[] = [
   {
-    date: "2024 — PRESENT",
-    title: "Self-Taught Full-Stack Developer",
-    subtitle: "React, Next.js, TypeScript, Node.js — building real projects and contributing on GitHub (26+ repos)",
+    date: "2024 to present",
+    title: "Frontend Engineering & Independent Projects",
+    detail:
+      "I build React, Next.js, and TypeScript applications and maintain 26+ repositories on GitHub.",
   },
   {
     date: "2024",
     title: "Ultimate React Course",
-    subtitle: "Completed comprehensive React training covering hooks, context, patterns, and architecture",
+    detail:
+      "I completed React training on hooks, Context API, state management, and component architecture.",
   },
   {
     date: "2023",
     title: "Frontend Mentor Challenges",
-    subtitle: "Solved 10+ responsive design challenges — pixel-perfect CSS implementations",
+    detail:
+      "I built 10+ responsive web layouts from design specifications with HTML and CSS.",
   },
   {
     date: "2023",
-    title: "CS Fundamentals",
-    subtitle: "Studied Data Structures, Algorithms, and OOP through C++ — competitive programming practice",
+    title: "Computer Science Fundamentals",
+    detail:
+      "I practiced data structures, algorithms, and object-oriented programming in C++ for competitive programming.",
   },
   {
-    date: "NOW LEARNING",
-    title: "Backend Development",
-    subtitle: "Node.js, Express, REST APIs, databases — working toward full-stack proficiency",
+    date: "In progress",
+    title: "Backend Development with Node.js",
+    detail:
+      "I am learning Node.js, Express, REST API design, and database integration.",
   },
 ];
 
-export const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#resume", label: "Resume" },
-  { href: "#contact", label: "Contact" },
+export const resume: ResumeData = {
+  summary:
+    "Computer Science student at the Faculty of Science, Computer Science Department, in Egypt. I build web interfaces with React, Next.js, and TypeScript. I also write algorithm and automata projects in C++ and Python, and I am learning Node.js for backend REST APIs.",
+  education,
+  experience,
+  languages: personalInfo.languages,
+  coreStack: skills,
+};
+
+export const navLinks: NavLink[] = [
+  { href: "/#about", label: "About" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/resume", label: "Resume" },
+  { href: "/#contact", label: "Contact" },
 ];
