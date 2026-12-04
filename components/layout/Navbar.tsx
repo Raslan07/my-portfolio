@@ -41,7 +41,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="inline-flex min-h-[40px] items-center gap-2.5 rounded-sm font-sans text-sm font-semibold tracking-tight text-ink transition-colors duration-fast hover:text-accent"
+          className="inline-flex min-h-[40px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-sm font-sans text-sm font-semibold tracking-tight text-ink transition-colors duration-fast hover:text-accent"
         >
           <Image
             src="/signature.png"
@@ -49,14 +49,17 @@ export function Navbar() {
             width={819}
             height={296}
             sizes="96px"
-            className="h-7 w-auto object-contain invert dark:invert-0"
+            className="h-7 w-auto shrink-0 object-contain invert dark:invert-0"
           />
-          <span className="hidden font-mono text-xs font-normal text-ink-muted sm:inline">
+          <span className="hidden font-mono text-xs font-normal text-ink-muted lg:inline">
             @Raslan07
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav
+          aria-label="Primary"
+          className="hidden shrink-0 items-center gap-1 whitespace-nowrap md:flex"
+        >
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(item.href);
             return (
@@ -76,7 +79,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
 
           <button
