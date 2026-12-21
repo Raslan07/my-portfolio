@@ -1,109 +1,138 @@
-# Mostafa Raslan — Portfolio (Next.js 14)
+<div align="center">
+  <img src="public/favicon.svg" alt="Mostafa Raslan monogram" width="48" height="48" />
+  <h1>Mostafa Raslan — Portfolio</h1>
+  <p>
+    Personal portfolio for <strong>Mostafa Raslan</strong>, AI &amp; Software Engineer.<br />
+    Built with React 19, TypeScript, Vite, Tailwind CSS v4, and Lenis.
+  </p>
+</div>
 
-A modern, animated portfolio built with **Next.js 14**, **Framer Motion**, **GSAP**, **Lenis** smooth scroll, and **Tailwind CSS**.
+---
 
-## 🚀 Quick Start
+## Overview
+
+An editorial, single-page developer portfolio designed around high-contrast monochrome typography, live GitHub activity tracking, and accessible, hardware-accelerated motion.
+
+### Key Features
+
+- **Editorial Typography & Layout**: Full-viewport hero pairing `Newsreader` display headings, `Inter` body copy, and `JetBrains Mono` tabular metadata (`src/index.css`).
+- **Interactive Theme System**: Smooth `380ms` dark/light mode transitions backed by CSS custom properties (`src/tokens.css`), persisted in `localStorage` with a synchronous no-flash initializer in `index.html`, and toggled from both the header and the pixel-art glyphs in the hero.
+- **Smooth Scrolling & Section Reveals**: `Lenis` momentum scrolling and anchor navigation paired with blur-to-focus scroll reveals (`IntersectionObserver`) and full `@media (prefers-reduced-motion: reduce)` support.
+- **Expandable Project Index**: Keyboard-accessible 4-column project table (`PROJECT | CATEGORY | STACK | YEAR`) with smooth accordion details and repository links (`src/components/ProjectsGrid.tsx`).
+- **Live GitHub Activity**: Automated daily snapshot (`scripts/fetch-github.ts` & `.github/workflows/sync-github.yml`) powering an interactive `52 × 7` contribution heatmap (arrow-key navigable with screen-reader table fallback) and a recent commits stream with one-click SHA copy.
+- **Live Cairo Clock & CV Preview**: Real-time Egypt local clock (`src/utils/cairoClock.ts`) and direct access to `public/CV_Mostafa_Raslan.pdf`.
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Framework** | React 19 + TypeScript 5.8 | Component architecture and strict type safety |
+| **Build Tool** | Vite 7 | Fast HMR dev server and production bundling |
+| **Styling** | Tailwind CSS v4 + CSS Tokens | Utility styling mapped to semantic light/dark variables |
+| **Motion** | Lenis + CSS Transitions | Smooth momentum scrolling and blur-to-focus reveals |
+| **Fonts** | `@fontsource/newsreader`, `inter`, `jetbrains-mono` | Self-hosted typography with `font-display: swap` |
+| **Icons** | `lucide-react` + inline pixel SVGs | UI iconography and crisp theme toggle glyphs |
+| **Automation** | GitHub Actions + Node (`fetch-github.ts`) | Scheduled daily GitHub contributions and commits sync |
+| **Hosting** | Vercel (`vercel.json`) | Zero-config Vite production deployment |
+
+---
+
+## Project Structure
+
+```text
+my-portfolio/
+├── .github/workflows/
+│   └── sync-github.yml           # Daily cron + push workflow to refresh GitHub data
+├── public/
+│   ├── CV_Mostafa_Raslan.pdf     # Resume PDF served at /CV_Mostafa_Raslan.pdf
+│   ├── favicon.svg               # App icon
+│   ├── robots.txt
+│   └── signature.png             # Personal signature asset
+├── scripts/
+│   └── fetch-github.ts           # Fetches GitHub contributions & commits into src/data/github.json
+├── src/
+│   ├── components/
+│   │   ├── CommitStreamPanel.tsx # Recent commits list with clipboard SHA copy
+│   │   ├── CvCard.tsx            # Resume preview card
+│   │   ├── Dock.tsx              # Fixed bottom quick-action bar
+│   │   ├── Footer.tsx            # Social links and back-to-top anchor
+│   │   ├── GitHubIcon.tsx        # Inline GitHub SVG icon
+│   │   ├── HeatmapPanel.tsx      # Keyboard-navigable 52x7 contribution calendar
+│   │   ├── HeroSection.tsx       # Full-viewport hero with pixel-art theme toggles
+│   │   ├── Navbar.tsx            # Fixed top navigation with scroll-spy & Cairo clock
+│   │   ├── ProjectsGrid.tsx      # Expandable 4-column selected projects index
+│   │   └── ShowcaseBand.tsx      # Projects & Engineering Activity sections
+│   ├── data/
+│   │   └── github.json           # Generated GitHub activity snapshot
+│   ├── types/
+│   │   └── github.ts             # TypeScript definitions for GitHub data
+│   ├── utils/
+│   │   └── cairoClock.ts         # Egypt/Cairo live time & relative time helpers
+│   ├── App.tsx                   # Root layout, Lenis lifecycle, scroll-spy, theme state
+│   ├── index.css                 # Font imports, Lenis CSS, base layer, skip link
+│   ├── main.tsx                  # React entry point
+│   └── tokens.css                # Semantic color, typography, radius, and motion tokens
+├── index.html                    # HTML shell with synchronous no-flash theme script
+├── package.json
+├── tsconfig.json
+└── vercel.json                   # Vercel Vite build configuration
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+ (Node 22 is used in CI)
+- npm
+
+### Installation & Local Development
 
 ```bash
-# 1. Extract the project folder
+# 1. Clone the repository
+git clone https://github.com/Raslan07/my-portfolio.git
+cd my-portfolio
+
 # 2. Install dependencies
 npm install
 
-# 3. Run development server
+# 3. Start the Vite development server
 npm run dev
-
-# 4. Open http://localhost:3000
 ```
 
-## 📁 Project Structure
+### Available Scripts
 
-```
-raslan-portfolio/
-├── app/
-│   ├── layout.tsx          # Root layout with metadata
-│   └── page.tsx            # Main page — assembles all sections
-│
-├── components/
-│   ├── layout/
-│   │   ├── Navbar.tsx              # Sticky nav with scroll tracking + mobile menu
-│   │   ├── Footer.tsx              # Footer with signature logo
-│   │   └── SmoothScrollProvider.tsx # Lenis smooth scroll wrapper
-│   │
-│   ├── sections/
-│   │   ├── HeroSection.tsx         # Hero with signature, GSAP parallax grid, particles
-│   │   ├── AboutSection.tsx        # About with profile card and parallax
-│   │   ├── SkillsSection.tsx       # Skills with animated progress bars
-│   │   ├── ProjectsSection.tsx     # GitHub projects grid with hover effects
-│   │   ├── ResumeSection.tsx       # Timeline + mini resume card
-│   │   └── ContactSection.tsx      # Contact links + animated form
-│   │
-│   └── ui/
-│       ├── CustomCursor.tsx        # Custom cursor with follower
-│       ├── ParticleField.tsx       # Canvas particle animation
-│       ├── AnimatedText.tsx        # Word-by-word text reveal
-│       ├── ScrollReveal.tsx        # Reusable scroll reveal wrapper
-│       ├── SectionLabel.tsx        # Section heading component
-│       └── MagneticButton.tsx      # Magnetic hover button effect
-│
-├── data/
-│   └── portfolio.ts        # ✏️ All your content — edit this file!
-│
-├── hooks/
-│   ├── useSmoothScroll.ts  # Lenis hook
-│   └── useCustomCursor.ts  # Cursor hook
-│
-├── types/
-│   └── index.ts            # TypeScript interfaces
-│
-├── styles/
-│   └── globals.css         # Global styles, CSS variables, animations
-│
-├── public/
-│   └── signature.png       # Your transparent signature image
-│
-├── next.config.ts
-├── tailwind.config.ts
-├── tsconfig.json
-└── package.json
-```
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the local Vite development server |
+| `npm run build` | Run `prebuild` (`fetch-github.ts`), TypeScript check (`tsc -b`), and Vite production build |
+| `npm run preview` | Preview the production `dist/` bundle locally |
+| `npm run lint` | Run ESLint across `src/` |
+| `npm run typecheck` | Run `tsc --noEmit` without emitting files |
+| `npm run sync:github` | Manually refresh `src/data/github.json` via `scripts/fetch-github.ts` |
 
-## ✏️ Customize Your Content
+> [!NOTE]
+> `npm run build` automatically executes `prebuild` (`node scripts/fetch-github.ts`). Set `GITHUB_TOKEN` in your environment if you hit unauthenticated GitHub API rate limits during local or CI builds.
 
-All portfolio data is in one file — **`data/portfolio.ts`**:
-- Edit `personalInfo` for name, email, bio, social links
-- Edit `skills` to change your tech stack
-- Edit `projects` to add/remove projects
-- Edit `education` and `experience` for the resume section
+---
 
-## 🎨 Change Colors
+## Customization
 
-CSS variables are in `styles/globals.css`:
-```css
-:root {
-  --accent: #6c63ff;    /* Purple — main accent */
-  --accent2: #ff6584;   /* Pink */
-  --accent3: #43e97b;   /* Green */
-  --bg: #050508;        /* Background */
-}
-```
+- **Theme & Motion Tokens**: Edit `[data-theme="dark"]`, `[data-theme="light"]`, and animation keyframes in `src/tokens.css`.
+- **Projects**: Add or update entries in the `PROJECTS` array inside `src/components/ProjectsGrid.tsx`.
+- **Resume**: Replace `public/CV_Mostafa_Raslan.pdf` to update the downloadable CV across the navbar, showcase card, and bottom dock.
 
-## 📦 Tech Stack
+---
 
-| Tool | Purpose |
-|------|---------|
-| Next.js 14 | React framework with App Router |
-| Framer Motion | Page/scroll animations |
-| GSAP | Hero parallax, advanced tweens |
-| Lenis | Buttery smooth scrolling |
-| Tailwind CSS | Utility-first styling |
-| TypeScript | Type safety |
+## Deployment
 
-## 🌐 Deploy
+The project is configured for **Vercel** via `vercel.json`:
 
-```bash
-# Build for production
-npm run build
+- **Framework Preset**: `Vite`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
 
-# Deploy to Vercel (recommended)
-npx vercel
-```
+Pushing to `main` automatically triggers a production deployment on Vercel.
