@@ -1,6 +1,8 @@
 @import "@fontsource/inter/latin-400.css";
 @import "@fontsource/inter/latin-500.css";
 @import "@fontsource/inter/latin-600.css";
+@import "@fontsource/newsreader/latin-400.css";
+@import "@fontsource/newsreader/latin-400-italic.css";
 @import "@fontsource/jetbrains-mono/latin-500.css";
 @import "tailwindcss";
 @import "./tokens.css";
@@ -19,6 +21,8 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--canvas);
+    background-image: var(--canvas-gradient);
+    background-attachment: fixed;
     color: var(--ink);
     font-size: 16px;
     line-height: 1.6;
@@ -27,8 +31,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-text);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
   }
 
   h1,
@@ -70,11 +74,11 @@
   padding: 10px 16px;
   border-radius: var(--r-pill);
   background-color: var(--accent-fill);
-  color: #ffffff;
+  color: var(--on-accent);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  transition: top 150ms var(--ease-ui);
+  transition: top var(--duration-ui) var(--ease-ui);
 }
 
 .skip-link:focus-visible {

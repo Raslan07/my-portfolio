@@ -1,8 +1,35 @@
+import { useEffect, useRef, useState } from "react";
+
 export function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <footer
+      ref={footerRef}
       id="contact"
-      className="mt-24 flex flex-col items-start justify-between gap-4 border-t border-[var(--hairline)] pt-8 pb-6 md:flex-row md:items-center"
+      data-visible={isVisible}
+      className="scroll-reveal mt-24 flex flex-col items-start justify-between gap-4 border-t border-[var(--hairline)] pt-8 pb-6 md:flex-row md:items-center"
     >
       <div className="flex items-center gap-3">
         <img
@@ -22,7 +49,7 @@ export function Footer() {
           href="https://github.com/Raslan07"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] transition-colors duration-150 ease-[var(--ease-ui)] hover:text-[var(--ink)]"
+          className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] transition-colors duration-[var(--duration-ui)] ease-[var(--ease-ui)] hover:text-[var(--ink)]"
         >
           GitHub
         </a>
@@ -30,13 +57,13 @@ export function Footer() {
           href="https://linkedin.com/in/mostafa-hussin-145414347"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] transition-colors duration-150 ease-[var(--ease-ui)] hover:text-[var(--ink)]"
+          className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] transition-colors duration-[var(--duration-ui)] ease-[var(--ease-ui)] hover:text-[var(--ink)]"
         >
           LinkedIn
         </a>
         <a
           href="mailto:mostafahissn313@gmail.com"
-          className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] transition-colors duration-150 ease-[var(--ease-ui)] hover:text-[var(--ink)]"
+          className="inline-flex min-h-[44px] items-center text-sm text-[var(--ink-muted)] transition-colors duration-[var(--duration-ui)] ease-[var(--ease-ui)] hover:text-[var(--ink)]"
         >
           Email
         </a>
@@ -44,7 +71,7 @@ export function Footer() {
 
       <a
         href="#top"
-        className="font-mono-tabular inline-flex min-h-[44px] items-center text-xs text-[var(--ink-muted)] transition-colors duration-150 ease-[var(--ease-ui)] hover:text-[var(--accent-text)]"
+        className="font-mono-tabular inline-flex min-h-[44px] items-center text-xs text-[var(--ink-muted)] transition-colors duration-[var(--duration-ui)] ease-[var(--ease-ui)] hover:text-[var(--accent-text)]"
       >
         Back to top ↑
       </a>
