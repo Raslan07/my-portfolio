@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Lenis from "lenis";
 import { Dock } from "./components/Dock";
 import { Footer } from "./components/Footer";
 import { HeroSection } from "./components/HeroSection";
@@ -15,6 +16,26 @@ export function App() {
   const [theme, setTheme] = useState<"dark" | "light">(readInitialTheme);
   const [clock, setClock] = useState<CairoClockSnapshot>(() => getCairoClock());
   const [activeSection, setActiveSection] = useState<NavSectionId>("projects");
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.085,
+      smoothWheel: true,
+      anchors: {
+        offset: -72,
+      },
+    });
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -47,10 +68,22 @@ export function App() {
   }, []);
 
   function handleToggleTheme() {
+    const root = document.documentElement;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReducedMotion) {
+      root.classList.add("theme-transitioning");
+      window.setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+      }, 420);
+    }
+
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      document.documentElement.style.colorScheme = next;
+      root.dataset.theme = next;
+      root.style.colorScheme = next;
       try {
         localStorage.setItem("theme", next);
       } catch {
@@ -58,7 +91,7 @@ export function App() {
       }
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        const canvas = getComputedStyle(document.documentElement)
+        const canvas = getComputedStyle(root)
           .getPropertyValue("--canvas")
           .trim();
         if (canvas) {
