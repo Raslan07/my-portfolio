@@ -58,14 +58,19 @@ export function App() {
       }
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        meta.setAttribute("content", next === "light" ? "#F3F4FA" : "#0B0C10");
+        const canvas = getComputedStyle(document.documentElement)
+          .getPropertyValue("--canvas")
+          .trim();
+        if (canvas) {
+          meta.setAttribute("content", canvas);
+        }
       }
       return next;
     });
   }
 
   return (
-    <div className="relative min-h-screen bg-[var(--canvas)] text-[var(--ink)]">
+    <div className="page-fade-in relative min-h-screen text-[var(--ink)]">
       {/* Ambient background orbs */}
       <div
         aria-hidden="true"
@@ -89,9 +94,13 @@ export function App() {
 
       <main
         id="main-content"
-        className="relative z-10 mx-auto max-w-[1200px] px-4 pb-24 sm:px-6 lg:px-8"
+        className="relative z-10 mx-auto max-w-[var(--container-max)] px-4 pb-24 sm:px-6 lg:px-8"
       >
-        <HeroSection clock={clock} />
+        <HeroSection
+          clock={clock}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+        />
         <ShowcaseBand />
         <Footer />
       </main>

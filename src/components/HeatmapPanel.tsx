@@ -99,7 +99,7 @@ export function HeatmapPanel({ weeks, totalContributions }: HeatmapPanelProps) {
 
   return (
     <div
-      className="relative rounded-2xl border border-[var(--rim)] bg-[var(--surface-2)] p-5"
+      className="relative rounded-[var(--r-card)] border border-[var(--rim)] bg-[var(--surface-2)] p-5"
       style={{ boxShadow: "var(--highlight)" }}
     >
       {/* Accessible image summary + visually hidden data table fallback */}
@@ -173,7 +173,7 @@ export function HeatmapPanel({ weeks, totalContributions }: HeatmapPanelProps) {
                       }}
                       onBlur={() => setActiveCell(null)}
                       onKeyDown={(e) => handleKeyDown(e, wIdx, dIdx)}
-                      className="h-3 w-3 cursor-default rounded-[3px] transition-opacity duration-150 ease-[var(--ease-ui)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent-text)]"
+                      className="h-3 w-3 cursor-default rounded-[var(--r-cell)] transition-opacity duration-[var(--duration-ui)] ease-[var(--ease-ui)] focus-visible:outline-[var(--focus-ring-width)] focus-visible:outline-offset-1 focus-visible:outline-[var(--focus-ring)]"
                       style={{ backgroundColor: LEVEL_COLORS[level] }}
                     />
                   );
@@ -190,7 +190,7 @@ export function HeatmapPanel({ weeks, totalContributions }: HeatmapPanelProps) {
           {activeCell ? (
             <div
               role="tooltip"
-              className="font-mono-tabular inline-flex items-center rounded-xl border border-[var(--rim-strong)] bg-[var(--surface-3)] px-2.5 py-1 text-xs text-[var(--ink)]"
+              className="font-mono-tabular inline-flex items-center rounded-[var(--r-inner)] border border-[var(--rim-strong)] bg-[var(--surface-3)] px-2.5 py-1 text-xs text-[var(--ink)]"
             >
               {activeCell.day.count} contribution
               {activeCell.day.count === 1 ? "" : "s"} on {activeCell.day.date}
@@ -208,7 +208,7 @@ export function HeatmapPanel({ weeks, totalContributions }: HeatmapPanelProps) {
             <span
               key={lvl}
               aria-hidden="true"
-              className="h-3 w-3 rounded-[3px]"
+              className="h-3 w-3 rounded-[var(--r-cell)]"
               style={{ backgroundColor: LEVEL_COLORS[lvl] }}
             />
           ))}
