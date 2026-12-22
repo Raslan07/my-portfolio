@@ -3,6 +3,8 @@ import { dirname, resolve } from "node:path";
 
 const USERNAME = "Raslan07";
 const OUTPUT_PATH = resolve(process.cwd(), "src/data/github.json");
+const MAX_COMMITS = 5;
+const SYNC_COMMIT_PREFIX = "chore: sync github activity snapshot";
 
 export interface HeatmapDay {
   date: string;
@@ -39,6 +41,32 @@ interface GraphQLWeek {
   }>;
 }
 
+interface GraphQLCommitNode {
+  oid: string;
+  message: string;
+  committedDate: string;
+  url: string;
+  parents?: {
+    totalCount?: number;
+  };
+  author?: {
+    user?: {
+      login?: string | null;
+    } | null;
+  } | null;
+}
+
+interface GraphQLRepositoryNode {
+  name: string;
+  defaultBranchRef?: {
+    target?: {
+      history?: {
+        nodes?: GraphQLCommitNode[];
+      };
+    } | null;
+  } | null;
+}
+
 interface GraphQLResponse {
   data?: {
     user?: {
@@ -47,6 +75,9 @@ interface GraphQLResponse {
           totalContributions: number;
           weeks: GraphQLWeek[];
         };
+      };
+      repositories?: {
+        nodes?: GraphQLRepositoryNode[];
       };
     };
   };
@@ -82,9 +113,10 @@ function mapLevel(
   }
 }
 
-async function fetchContributions(token: string): Promise<{
+async function fetchGitHubActivity(token: string): Promise<{
   totalContributions: number;
   weeks: HeatmapDay[][];
+  commits: CommitItem[];
 }> {
   const query = `
     query($login: String!) {
@@ -97,6 +129,37 @@ async function fetchContributions(token: string): Promise<{
                 date
                 contributionCount
                 contributionLevel
+              }
+            }
+          }
+        }
+        repositories(
+          first: 15
+          orderBy: { field: PUSHED_AT, direction: DESC }
+          ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
+        ) {
+          nodes {
+            name
+            defaultBranchRef {
+              target {
+                ... on Commit {
+                  history(first: 10) {
+                    nodes {
+                      oid
+                      message
+                      committedDate
+                      url
+                      parents {
+                        totalCount
+                      }
+                      author {
+                        user {
+                          login
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -137,10 +200,40 @@ async function fetchContributions(token: string): Promise<{
     })),
   );
 
-  return { totalContributions: cal.totalContributions, weeks };
+  const seen = new Set<string>();
+  const collected: CommitItem[] = [];
+  const targetLogin = USERNAME.toLowerCase();
+
+  for (const repo of json.data?.user?.repositories?.nodes ?? []) {
+    for (const node of repo.defaultBranchRef?.target?.history?.nodes ?? []) {
+      if (node.author?.user?.login?.toLowerCase() !== targetLogin) continue;
+      if ((node.parents?.totalCount ?? 1) > 1) continue;
+      const firstLine = (node.message.split("\n")[0] ?? "").trim();
+      if (!firstLine || firstLine.startsWith(SYNC_COMMIT_PREFIX)) continue;
+      if (seen.has(node.oid)) continue;
+      seen.add(node.oid);
+      collected.push({
+        repo: repo.name,
+        message: firstLine,
+        sha: node.oid.slice(0, 7),
+        url: node.url,
+        createdAt: node.committedDate,
+      });
+    }
+  }
+
+  collected.sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  );
+
+  return {
+    totalContributions: cal.totalContributions,
+    weeks,
+    commits: collected.slice(0, MAX_COMMITS),
+  };
 }
 
-async function fetchRecentCommits(token?: string): Promise<CommitItem[]> {
+async function fetchRecentCommitsRest(token?: string): Promise<CommitItem[]> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "User-Agent": "raslan-portfolio-prebuild",
@@ -149,10 +242,11 @@ async function fetchRecentCommits(token?: string): Promise<CommitItem[]> {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(
-    `https://api.github.com/users/${USERNAME}/events/public?per_page=30`,
-    { headers },
-  );
+  const endpoint = token
+    ? `https://api.github.com/users/${USERNAME}/events?per_page=30`
+    : `https://api.github.com/users/${USERNAME}/events/public?per_page=30`;
+
+  const res = await fetch(endpoint, { headers });
   if (!res.ok) {
     throw new Error(`REST events HTTP ${res.status}`);
   }
@@ -164,7 +258,7 @@ async function fetchRecentCommits(token?: string): Promise<CommitItem[]> {
     if (ev.type !== "PushEvent" || !ev.payload?.commits?.length) continue;
     for (const c of [...ev.payload.commits].reverse()) {
       const firstLine = (c.message.split("\n")[0] ?? "").trim();
-      if (!firstLine) continue;
+      if (!firstLine || firstLine.startsWith(SYNC_COMMIT_PREFIX)) continue;
       commits.push({
         repo: ev.repo.name.replace(`${USERNAME}/`, ""),
         message: firstLine,
@@ -172,7 +266,7 @@ async function fetchRecentCommits(token?: string): Promise<CommitItem[]> {
         url: `https://github.com/${ev.repo.name}/commit/${c.sha}`,
         createdAt: ev.created_at,
       });
-      if (commits.length >= 5) return commits;
+      if (commits.length >= MAX_COMMITS) return commits;
     }
   }
 
@@ -192,10 +286,11 @@ async function main(): Promise<void> {
   }
 
   try {
-    const [calendar, commits] = await Promise.all([
-      fetchContributions(token),
-      fetchRecentCommits(token),
-    ]);
+    const activity = await fetchGitHubActivity(token);
+    let commits = activity.commits;
+    if (commits.length === 0) {
+      commits = await fetchRecentCommitsRest(token);
+    }
 
     const existing: GitHubData | null = hasSnapshot
       ? (JSON.parse(readFileSync(OUTPUT_PATH, "utf8")) as GitHubData)
@@ -204,8 +299,8 @@ async function main(): Promise<void> {
     const payload: GitHubData = {
       username: USERNAME,
       updatedAt: new Date().toISOString(),
-      totalContributions: calendar.totalContributions,
-      weeks: calendar.weeks,
+      totalContributions: activity.totalContributions,
+      weeks: activity.weeks,
       commits: commits.length > 0 ? commits : (existing?.commits ?? []),
     };
 

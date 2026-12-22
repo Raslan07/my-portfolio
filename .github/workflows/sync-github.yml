@@ -6,10 +6,16 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "src/data/github.json"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-github-activity
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -23,7 +29,7 @@ jobs:
 
       - name: Fetch GitHub contributions and commits
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
         run: node scripts/fetch-github.ts
 
       - name: Commit updated snapshot if changed
@@ -33,5 +39,6 @@ jobs:
           if ! git diff --quiet src/data/github.json; then
             git add src/data/github.json
             git commit -m "chore: sync github activity snapshot"
+            git pull --rebase origin main
             git push
           fi

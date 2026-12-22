@@ -1,7 +1,7 @@
 {
   "username": "Raslan07",
-  "updatedAt": "2026-12-20T20:16:02.047Z",
-  "totalContributions": 492,
+  "updatedAt": "2026-12-22T13:49:44.439Z",
+  "totalContributions": 513,
   "weeks": [
     [
       {
@@ -1803,12 +1803,12 @@
       {
         "date": "2026-12-03",
         "count": 19,
-        "level": 4
+        "level": 3
       },
       {
         "date": "2026-12-04",
-        "count": 14,
-        "level": 3
+        "count": 26,
+        "level": 4
       },
       {
         "date": "2026-12-05",
@@ -1857,7 +1857,7 @@
       {
         "date": "2026-12-13",
         "count": 13,
-        "level": 3
+        "level": 2
       },
       {
         "date": "2026-12-14",
@@ -1893,6 +1893,16 @@
     [
       {
         "date": "2026-12-20",
+        "count": 8,
+        "level": 2
+      },
+      {
+        "date": "2026-12-21",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-12-22",
         "count": 0,
         "level": 0
       }
@@ -1900,39 +1910,39 @@
   ],
   "commits": [
     {
-      "repo": "help-me-learn",
-      "message": "Refine chapter recall checkpoints and resumable session state",
-      "sha": "a4f9c21",
-      "url": "https://github.com/Raslan07/help-me-learn",
-      "createdAt": "2026-12-19T16:40:00.000Z"
+      "repo": "my-portfolio",
+      "message": "docs(readme): rewrite README to match current Vite + React + Lenis portfolio",
+      "sha": "14a302b",
+      "url": "https://github.com/Raslan07/my-portfolio/commit/14a302b49149bd96d721f3b65688902308b40659",
+      "createdAt": "2026-12-21T19:25:12Z"
     },
     {
       "repo": "my-portfolio",
-      "message": "Add Lavender & Obsidian design tokens and Cairo DST clock",
-      "sha": "8b31e04",
-      "url": "https://github.com/Raslan07",
-      "createdAt": "2026-12-18T21:15:00.000Z"
+      "message": "chore(cv): update CV_Mostafa_Raslan.pdf",
+      "sha": "fe2ec7d",
+      "url": "https://github.com/Raslan07/my-portfolio/commit/fe2ec7d776555c4ecacf80d3cecb025f097a62f1",
+      "createdAt": "2026-12-21T18:47:47Z"
     },
     {
-      "repo": "help-me-learn",
-      "message": "Document adaptive pacing prompts in SKILL.md",
-      "sha": "5d12a98",
-      "url": "https://github.com/Raslan07/help-me-learn",
-      "createdAt": "2026-12-16T14:22:00.000Z"
+      "repo": "my-portfolio",
+      "message": "feat(motion): add Lenis smooth scroll, zen-style reveal, smooth theme transition, and update CV",
+      "sha": "e0f9ca8",
+      "url": "https://github.com/Raslan07/my-portfolio/commit/e0f9ca8954103155775ec2461528e49b01484ff0",
+      "createdAt": "2026-12-21T18:45:26Z"
     },
     {
-      "repo": "Github-Finder",
-      "message": "Isolate GitHub REST fetch state into typed feature module",
-      "sha": "3c70b12",
-      "url": "https://github.com/Raslan07/Github-Finder",
-      "createdAt": "2026-12-12T19:05:00.000Z"
+      "repo": "my-portfolio",
+      "message": "feat(ui): editorial redesign with pixel theme toggles, smooth animations, and 5 new projects",
+      "sha": "fed60d7",
+      "url": "https://github.com/Raslan07/my-portfolio/commit/fed60d7a27be7f5167c07ff7732bb4cb145770e6",
+      "createdAt": "2026-12-21T17:49:01Z"
     },
     {
-      "repo": "Github-Finder",
-      "message": "Add keyboard focus styles and empty-state error guidance",
-      "sha": "1e94d55",
-      "url": "https://github.com/Raslan07/Github-Finder",
-      "createdAt": "2026-12-09T11:30:00.000Z"
+      "repo": "Raslan07",
+      "message": "Update portfolio link in README",
+      "sha": "9dd1b62",
+      "url": "https://github.com/Raslan07/Raslan07/commit/9dd1b629eb6dcd86e1fa0437ef77c900d9973a83",
+      "createdAt": "2026-12-20T20:40:39Z"
     }
   ]
 }
